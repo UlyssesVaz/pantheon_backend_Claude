@@ -23,7 +23,16 @@ async def get_current_user(
     
     if not user:
         # User's first login. Create them in our DB.
+        # Try multiple places to get email
         email = token_payload.get("email")
+        if not email:
+            # Try custom namespace
+            email = token_payload.get("https://pantheon.app/email")
+        if not email:
+            # Last resort: generate from user_id
+            email = f"{user_id.replace('|', '-')}@pantheon.app"
+        
+        print(f"Creating new user: {user_id} with email: {email}")
         
         user = User(
             id=user_id, # Use Auth0 'sub' as our primary key

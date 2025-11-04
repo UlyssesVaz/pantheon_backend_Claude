@@ -21,13 +21,14 @@ app = FastAPI(
     redoc_url="/redoc"
 )
 
-# CORS
+# CORS - Allow frontend to access backend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.frontend_url],
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", settings.frontend_url],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["*"],
 )
 
 # Include routers
